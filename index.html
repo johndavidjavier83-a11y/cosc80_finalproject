@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPU Scheduling Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>CPU Scheduling Simulator</h1>
+<p class="lead">Edit the process table, pick an algorithm, and run the simulation to see the Gantt chart, completion, turnaround and waiting times. All times are in milliseconds (ms).</p>
+
+<section>
+<h2>Processes</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Process</th><th>AT (ms)</th><th>BT (ms)</th><th>Priority</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="bar-row">
+<button type="button" id="add">Add process</button>
+<label>Algorithm
+<select id="algo">
+<option value="FCFS">FCFS (non-preemptive)</option>
+<option value="SJF">SJF (non-preemptive)</option>
+<option value="PRIORITY">Priority (non-preemptive)</option>
+<option value="RR">Round Robin (preemptive)</option>
+</select></label>
+<label id="tqWrap" class="hidden">Time Quantum (ms)<input id="tq" type="number" min="1" step="1" value="4"></label>
+<button type="button" class="primary" id="run">Run simulation</button>
+<button type="button" id="reset">Reset</button>
+</div>
+<p class="err" id="err" role="alert"></p>
+</section>
+
+<div id="out" class="hidden">
+<section>
+<h2 id="ganttTitle">Gantt chart</h2>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+</section>
+<div class="cols">
+<section>
+<h2>Results</h2>
+<div class="scroll">
+<table><thead><tr><th>Process</th><th>AT (ms)</th><th>BT (ms)</th><th>CT (ms)</th><th>TAT (ms)</th><th>WT (ms)</th></tr></thead>
+<tbody id="res"></tbody></table>
+</div>
+</section>
+<section>
+<h2>Summary</h2>
+<dl id="sum"></dl>
+</section>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
